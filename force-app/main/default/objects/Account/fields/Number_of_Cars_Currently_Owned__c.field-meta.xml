@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Number_of_Cars_Currently_Owned__c</fullName>
+    <label>Number of Cars Currently Owned</label>
+    <type>Number</type>
+    <precision>6</precision>
+    <scale>0</scale>
+    <formula>Active_Vehicle_Count__c + In_Service_Vehicle_Count__c</formula>
+    <description>Count of vehicles with Status = Active or In Service. Represents cars the customer currently owns.</description>
+</CustomField>

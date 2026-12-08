@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ServiceVisit__c</fullName>
+    <label>Service Visit</label>
+    <pluralLabel>Service Visits</pluralLabel>
+    <nameField>
+        <label>Visit Name</label>
+        <type>AutoNumber</type>
+        <startingNumber>1</startingNumber>
+        <displayFormat>SV-{0000}</displayFormat>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ControlledByParent</sharingModel>
+    <enableReports>true</enableReports>
+    <description>Tracks service visits for customer cars. A visit can involve more than one vehicle (for company customers).</description>
+</CustomObject>

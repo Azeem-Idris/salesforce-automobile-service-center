@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ServiceCenter</fullName>
+    <label>Service Center</label>
+    <description>Automobile Service Center app for managing customer cars, service visits, and vehicle maintenance tracking.</description>
+    <formFactors>Large</formFactors>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>Vehicle__c</tabs>
+    <tabs>ServiceVisit__c</tabs>
+    <tabs>ServiceVisitVehicle__c</tabs>
+    <tabs>standard-Report</tabs>
+</CustomApplication>

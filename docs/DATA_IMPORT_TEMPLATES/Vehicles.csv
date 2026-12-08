@@ -1,0 +1,8 @@
+Name,Customer__r.Customer_Import_Key__c,Make__c,Model__c,Year__c,VIN__c,License_Plate__c,Status__c
+Sample Truck 101,CUST-001,Ford,F-150,2020,SAMPLEVN000000001,TX-101-ABC,Active
+Sample Van 202,CUST-001,Ford,Transit Connect,2021,SAMPLEVN000000002,TX-202-XYZ,Active
+Sample Sedan 301,CUST-002,Toyota,Camry,2019,SAMPLEVN000000003,TX-301-DEF,Active
+Sample Truck 301,CUST-003,Chevrolet,Silverado 2500,2018,SAMPLEVN000000004,TX-401-GHI,Active
+Sample SUV 501,CUST-004,Honda,CR-V,2021,SAMPLEVN000000005,TX-501-JKL,Active
+Sample Truck 401,CUST-005,Ram,1500,2022,SAMPLEVN000000006,TX-601-MNO,In Service
+Sample Retired Truck,CUST-001,Ford,F-150,2015,SAMPLEVN000000007,TX-OLD-001,Sold

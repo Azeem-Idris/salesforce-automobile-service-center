@@ -1,0 +1,6 @@
+Name,Customer_Import_Key__c,Customer_Type__c,BillingStreet,BillingCity,BillingState,BillingPostalCode,BillingCountry,Phone,Website
+Sample Fleet Co,CUST-001,Company,123 Industrial Ave,Houston,TX,77002,USA,+1-713-555-0101,www.example.com
+Sample Customer 002,CUST-002,Individual,456 Oak Lane,Austin,TX,78701,USA,+1-512-555-0102,
+Sample Freight Co,CUST-003,Company,789 Harbor Blvd,Dallas,TX,75201,USA,+1-214-555-0103,www.example.com
+Sample Customer 004,CUST-004,Individual,321 Pine Road,San Antonio,TX,78201,USA,+1-210-555-0104,
+Sample Delivery Co,CUST-005,Company,555 Ranch Rd,Fort Worth,TX,76101,USA,+1-817-555-0105,www.example.com

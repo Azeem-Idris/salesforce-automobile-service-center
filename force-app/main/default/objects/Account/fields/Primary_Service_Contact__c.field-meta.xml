@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Primary_Service_Contact__c</fullName>
+    <label>Primary Service Contact</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Primary Service Accounts</relationshipLabel>
+    <relationshipName>Primary_Service_Accounts</relationshipName>
+    <type>Lookup</type>
+    <description>Contact selected to receive service reminders for this customer account.</description>
+</CustomField>

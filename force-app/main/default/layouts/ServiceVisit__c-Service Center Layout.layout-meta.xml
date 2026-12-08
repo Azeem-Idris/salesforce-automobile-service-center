@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Layout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ServiceVisit__c-Service Center Layout</fullName>
+    <layoutSections>
+        <label>Visit Information</label>
+        <layoutColumns>
+            <layoutItems>
+                <field>Name</field>
+                <behavior>Readonly</behavior>
+            </layoutItems>
+            <layoutItems>
+                <field>Customer__c</field>
+                <behavior>Required</behavior>
+            </layoutItems>
+            <layoutItems>
+                <field>Visit_Date__c</field>
+                <behavior>Required</behavior>
+            </layoutItems>
+            <layoutItems>
+                <field>Status__c</field>
+                <behavior>Required</behavior>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <field>Related_Car_Count__c</field>
+                <behavior>Readonly</behavior>
+            </layoutItems>
+            <layoutItems>
+                <field>Total_Labor_Hours__c</field>
+                <behavior>Readonly</behavior>
+            </layoutItems>
+            <layoutItems>
+                <field>Total_Parts_Cost__c</field>
+                <behavior>Readonly</behavior>
+            </layoutItems>
+        </layoutColumns>
+        <style>TwoColumnsTopToBottom</style>
+    </layoutSections>
+</Layout>

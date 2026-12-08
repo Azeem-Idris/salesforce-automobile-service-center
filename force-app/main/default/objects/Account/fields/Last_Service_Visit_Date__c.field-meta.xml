@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Service_Visit_Date__c</fullName>
+    <label>Last Service Visit Date</label>
+    <type>Summary</type>
+    <summaryForeignKey>ServiceVisit__c.Customer__c</summaryForeignKey>
+    <summarizedField>ServiceVisit__c.Visit_Date__c</summarizedField>
+    <summaryOperation>Max</summaryOperation>
+    <summaryFilterItems>
+        <field>ServiceVisit__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Completed</value>
+    </summaryFilterItems>
+    <description>Date of the most recent completed service visit. Used to trigger the 3-month email reminder.</description>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Parts_Cost__c</fullName>
+    <label>Total Parts Cost</label>
+    <type>Summary</type>
+    <summaryForeignKey>ServiceVisitVehicle__c.Service_Visit__c</summaryForeignKey>
+    <summarizedField>ServiceVisitVehicle__c.Parts_Cost__c</summarizedField>
+    <summaryOperation>Sum</summaryOperation>
+    <description>Sum of parts cost across all vehicles serviced in this visit.</description>
+</CustomField>

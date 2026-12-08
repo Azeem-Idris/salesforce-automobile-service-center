@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>ServiceVisitVehicle__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Reports one row per vehicle serviced during a service visit, with vehicle and visit details.</description>
+    <label>Service Visits with Vehicles</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>ServiceVisitVehicle__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Vehicle__c.Name</field>
+            <table>ServiceVisitVehicle__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Vehicle__c.Make__c</field>
+            <table>ServiceVisitVehicle__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Vehicle__c.Model__c</field>
+            <table>ServiceVisitVehicle__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Service_Visit__c.Name</field>
+            <table>ServiceVisitVehicle__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Service_Visit__c.Visit_Date__c</field>
+            <table>ServiceVisitVehicle__c</table>
+        </columns>
+        <masterLabel>Vehicle and Visit Details</masterLabel>
+    </sections>
+</ReportType>

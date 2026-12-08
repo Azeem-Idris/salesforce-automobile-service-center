@@ -1,0 +1,6 @@
+LastName,Email,Account.Customer_Import_Key__c,Contact_Import_Key__c
+Sample Contact 001,service001@example.com,CUST-001,CONTACT-001
+Sample Contact 002,service002@example.com,CUST-002,CONTACT-002
+Sample Contact 003,service003@example.com,CUST-003,CONTACT-003
+Sample Contact 004,service004@example.com,CUST-004,CONTACT-004
+Sample Contact 005,service005@example.com,CUST-005,CONTACT-005

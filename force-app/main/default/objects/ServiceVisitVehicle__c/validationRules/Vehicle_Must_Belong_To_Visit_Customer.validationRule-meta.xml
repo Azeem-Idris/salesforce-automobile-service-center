@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vehicle_Must_Belong_To_Visit_Customer</fullName>
+    <description>A vehicle linked to a service visit must belong to the same customer as the visit.</description>
+    <errorConditionFormula>Service_Visit__r.Customer__c &lt;&gt; Vehicle__r.Customer__c</errorConditionFormula>
+    <errorMessage>The vehicle must belong to the same customer as the service visit.</errorMessage>
+    <active>true</active>
+</ValidationRule>

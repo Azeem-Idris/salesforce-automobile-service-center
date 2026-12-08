@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ServiceVisitVehicle__c$Vehicle__c.Make__c</field>
+    </columns>
+    <columns>
+        <field>ServiceVisitVehicle__c$Vehicle__c.Model__c</field>
+    </columns>
+    <columns>
+        <field>ServiceVisitVehicle__c$Service_Visit__c.Name</field>
+    </columns>
+    <columns>
+        <field>ServiceVisitVehicle__c$Service_Visit__c.Visit_Date__c</field>
+    </columns>
+    <description>Counts vehicle-service junction rows by vehicle; each row represents one vehicle serviced during a visit.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <field>ServiceVisitVehicle__c$Vehicle__c.Name</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Visits Per Car</name>
+    <reportType>Service_Visits_with_Vehicles__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+</Report>

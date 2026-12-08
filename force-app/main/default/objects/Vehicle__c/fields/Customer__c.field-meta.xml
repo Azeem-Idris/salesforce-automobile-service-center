@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer__c</fullName>
+    <label>Customer</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipName>Vehicles</relationshipName>
+    <type>MasterDetail</type>
+    <description>Links this vehicle to its owning customer (Account - company or individual).</description>
+</CustomField>

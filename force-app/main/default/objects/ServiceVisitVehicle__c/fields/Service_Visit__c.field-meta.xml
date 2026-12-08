@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Visit__c</fullName>
+    <label>Service Visit</label>
+    <referenceTo>ServiceVisit__c</referenceTo>
+    <relationshipName>VisitVehicles</relationshipName>
+    <type>MasterDetail</type>
+    <description>Links this junction record to the parent Service Visit.</description>
+</CustomField>

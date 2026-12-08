@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Layout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vehicle__c-Service Center Layout</fullName>
+    <layoutSections>
+        <label>Vehicle Information</label>
+        <layoutColumns>
+            <layoutItems>
+                <field>Name</field>
+                <behavior>Required</behavior>
+            </layoutItems>
+            <layoutItems>
+                <field>Customer__c</field>
+                <behavior>Required</behavior>
+            </layoutItems>
+            <layoutItems>
+                <field>Make__c</field>
+                <behavior>Required</behavior>
+            </layoutItems>
+            <layoutItems>
+                <field>Model__c</field>
+                <behavior>Required</behavior>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <field>Year__c</field>
+                <behavior>Required</behavior>
+            </layoutItems>
+            <layoutItems>
+                <field>Status__c</field>
+                <behavior>Required</behavior>
+            </layoutItems>
+            <layoutItems>
+                <field>VIN__c</field>
+            </layoutItems>
+            <layoutItems>
+                <field>License_Plate__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <style>TwoColumnsTopToBottom</style>
+    </layoutSections>
+</Layout>
