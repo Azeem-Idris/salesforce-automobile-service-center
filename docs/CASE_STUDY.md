@@ -14,6 +14,6 @@ External IDs support repeatable customer, vehicle, and visit imports without rel
 
 ## Verification
 
-The metadata package and included Apex test passed Salesforce CLI dry-run validation in a dedicated Developer Edition org. Live deployment and post-deployment behavior checks remain pending. No production-readiness claim is made; email delivery, access, and org-specific settings require validation in the target org.
+The metadata package was deployed successfully to a dedicated Developer Edition org with zero component failures, and the included Apex test passed. No customer records were imported. Email delivery, access assignments, and end-to-end behavior still require org-side verification; this is not a production-readiness claim.
 
 See [the ERD](ERD.md) for the data model and [the implementation guide](IMPLEMENTATION_GUIDE.md) for operational assumptions and verification criteria.

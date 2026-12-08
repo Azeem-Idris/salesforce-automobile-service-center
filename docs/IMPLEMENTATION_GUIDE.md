@@ -29,6 +29,6 @@ The app, tabs, and layouts are included as metadata. Page layout assignment and 
 
 ## Validation and data loading
 
-The metadata package and included Apex test passed CLI dry-run validation in a dedicated Developer Edition org. After deployment, verify the completion and ownership validation rules, the scheduled reminder, report grouping, and access using test records before loading live data.
+The metadata package was deployed successfully to a dedicated Developer Edition org with zero component failures, and the included Apex test passed. No customer records were imported. Verify the completion and ownership rules, scheduled reminder, report grouping, and profile access with test records before loading live data or using the solution in production.
 
 Synthetic import examples and the recommended relationship-loading sequence are provided in `DATA_IMPORT_TEMPLATES/Import_Guide.md`. Real customer data must remain outside the public repository; the `input-data/` directory is ignored by Git.

@@ -35,4 +35,4 @@ Real customer data is not included. Keep any working import files under `docs/DA
 
 ## Validation status
 
-The metadata passed a Salesforce CLI dry-run deployment with the included Apex test against a dedicated Developer Edition org. The live deployment and org-side verification are pending.
+The metadata package was deployed successfully to a dedicated Developer Edition org with zero component failures; the included Apex test passed. No customer records were imported. Org-specific access assignments, email delivery, and end-to-end behavior should be verified before production use.
