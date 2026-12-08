@@ -25,7 +25,13 @@ The reminder interval uses calendar months from `Visit_Date__c`. If another comp
 
 `ServiceCenter_Admin` is an elevated administrative permission set for this implementation. It should not be assigned broadly or treated as a production least-privilege model. Define access based on the client's roles before production use.
 
-The app, tabs, and layouts are included as metadata. Page layout assignment and app visibility are org-specific and should be checked for the intended profiles. Reminder delivery also depends on the target org's email deliverability and sender configuration.
+The app and tabs are included as metadata. Assign `ServiceCenter_App_Access` to users who need to see the app in the App Launcher; this permission set grants app visibility only. For example:
+
+```bash
+sf org assign permset --name ServiceCenter_App_Access --target-org service-center-dev
+```
+
+Object and field access must be provided separately through the user's profile or other permission sets. Page layout assignment is org-specific and should be checked for the intended profiles. Reminder delivery also depends on the target org's email deliverability and sender configuration.
 
 ## Validation and data loading
 

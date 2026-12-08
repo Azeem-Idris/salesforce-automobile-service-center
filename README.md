@@ -10,6 +10,7 @@ Salesforce DX implementation for tracking customers, vehicles, service visits, a
 - **Customer follow-up:** A scheduled Flow sends an email three calendar months after a completed visit to the Account's primary service Contact, provided that visit is still the latest completed visit and the Contact has an email address.
 - **Service history reporting:** The Visits Per Car report counts service-visit/vehicle junction records by vehicle.
 - **Vehicle history protection:** An Apex trigger prevents deletion of a vehicle with completed service history.
+- **App visibility:** A dedicated permission set grants access to the Service Center app without granting additional object permissions.
 
 ## Data model
 
