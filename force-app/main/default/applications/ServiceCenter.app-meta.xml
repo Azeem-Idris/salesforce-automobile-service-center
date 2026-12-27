@@ -8,6 +8,6 @@
     <tabs>standard-Contact</tabs>
     <tabs>Vehicle__c</tabs>
     <tabs>ServiceVisit__c</tabs>
-    <tabs>ServiceVisitVehicle__c</tabs>
+    <tabs>standard-Dashboard</tabs>
     <tabs>standard-Report</tabs>
 </CustomApplication>

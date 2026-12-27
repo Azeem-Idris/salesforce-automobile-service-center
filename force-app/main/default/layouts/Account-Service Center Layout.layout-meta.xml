@@ -13,25 +13,21 @@
                 <behavior>Edit</behavior>
             </layoutItems>
             <layoutItems>
-                <field>Customer_Type__c</field>
-                <behavior>Required</behavior>
-            </layoutItems>
-            <layoutItems>
                 <field>Primary_Service_Contact__c</field>
                 <behavior>Edit</behavior>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
-                <field>Number_of_Visits_to_Date__c</field>
+                <field>Number_of_Visits__c</field>
                 <behavior>Readonly</behavior>
             </layoutItems>
             <layoutItems>
-                <field>Number_of_Cars_Currently_Owned__c</field>
+                <field>Number_of_Cars__c</field>
                 <behavior>Readonly</behavior>
             </layoutItems>
             <layoutItems>
-                <field>Last_Service_Visit_Date__c</field>
+                <field>Last_Visit_Date__c</field>
                 <behavior>Readonly</behavior>
             </layoutItems>
         </layoutColumns>
@@ -52,6 +48,9 @@
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <relatedLists>
-        <relatedList>Vehicles</relatedList>
+        <relatedList>Car__c.Account__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <relatedList>Visit__c.Account__c</relatedList>
     </relatedLists>
 </Layout>

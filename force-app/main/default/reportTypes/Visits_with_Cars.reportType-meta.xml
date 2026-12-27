@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Car_Visit__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>One row per car serviced during a visit, with car and visit details.</description>
+    <label>Visits with Cars</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Car_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Car__c.Name</field>
+            <table>Car_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Car__c.Car_Make__c</field>
+            <table>Car_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Car__c.Car_Model__c</field>
+            <table>Car_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Visit__c.Name</field>
+            <table>Car_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Visit__c.Visit_Date__c</field>
+            <table>Car_Visit__c</table>
+        </columns>
+        <masterLabel>Car and Visit Details</masterLabel>
+    </sections>
+</ReportType>

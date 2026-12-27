@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Visit_Date__c</fullName>
+    <label>Last Visit Date</label>
+    <summarizedField>Visit__c.Visit_Date__c</summarizedField>
+    <summaryForeignKey>Visit__c.Account__c</summaryForeignKey>
+    <summaryOperation>max</summaryOperation>
+    <summaryFilterItems>
+        <field>Visit__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Completed</value>
+    </summaryFilterItems>
+    <type>Summary</type>
+</CustomField>

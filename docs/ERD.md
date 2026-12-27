@@ -1,33 +1,28 @@
-# Entity Relationship Diagram (ERD) - Automobile Service Center Data Model
+# Automobile Service Center Data Model
 
 ## Overview
 
-This data model supports an automobile service center that tracks:
-- **Customers** (Accounts) - can be Companies or Individuals
-- **Contacts** - customer contacts; one Account contact can be selected as the primary service contact
-- **Vehicles** (Cars) - owned by customers
-- **Service Visits** - appointments/service events
-- **Service Visit Vehicles** - junction linking multiple vehicles to a single visit
+The operational source of truth is the existing Salesforce **Account**, **Car**, **Visit**, and **Car Visit** model. It supports both individual and business customers. The Car Visit junction allows a single business visit to include multiple cars.
 
-## Mermaid ERD
+## Entity relationship diagram
 
 ```mermaid
 erDiagram
-    Account ||--o{ Vehicle__c : "owns"
-    Account ||--o{ ServiceVisit__c : "has"
-    Account ||--o{ Contact : "has contacts"
+    Account ||--o{ Car__c : owns
+    Account ||--o{ Visit__c : has
+    Account ||--o{ Contact : has
     Account o|--o| Contact : "primary service contact"
-    Vehicle__c ||--o{ ServiceVisitVehicle__c : "serviced in"
-    ServiceVisit__c ||--o{ ServiceVisitVehicle__c : "includes"
+    Car__c ||--o{ Car_Visit__c : "serviced in"
+    Visit__c ||--o{ Car_Visit__c : includes
 
     Account {
-        string Name PK
-        string Customer_Type__c "Company / Individual"
-        string Customer_Import_Key__c "Unique external ID"
+        string Id PK
+        string Name
+        string Customer_Import_Key__c "Unique external ID, when populated"
         string Primary_Service_Contact__c FK "Lookup to Contact"
-        int Number_of_Visits_to_Date__c "Roll-up COUNT (Completed)"
-        int Number_of_Cars_Currently_Owned__c "Formula: Active + In Service roll-ups"
-        date Last_Service_Visit_Date__c "Roll-up MAX (Status=Completed)"
+        int Number_of_Cars__c "Roll-up count of related cars"
+        int Number_of_Visits__c "Roll-up count of related visits"
+        date Last_Visit_Date__c "Latest completed visit date"
     }
 
     Contact {
@@ -37,57 +32,59 @@ erDiagram
         string Email
     }
 
-    Vehicle__c {
+    Car__c {
         string Id PK
-        string Name "Vehicle Name"
-        string Customer__c FK "Master-Detail to Account"
-        string Make__c
-        string Model__c
+        string Name
+        string Account__c FK "Master-detail to Account"
+        string VIN_Number__c "Vehicle identifier"
+        string Car_Make__c
+        string Car_Model__c
         number Year__c
-        string VIN__c "Unique external ID"
-        string License_Plate__c
-        string Status__c "Active / Sold / Scrapped / In Service"
+        string Status__c "Active / In Service / Sold / Scrapped"
     }
 
-    ServiceVisit__c {
+    Visit__c {
         string Id PK
-        string Name "Auto Number SV-0000"
-        string Customer__c FK "Master-Detail to Account"
-        string External_Visit_Key__c "Unique external ID"
+        string Name "Auto-number visit number"
+        string Account__c FK "Master-detail to Account"
+        string External_Visit_Key__c "External ID for repeatable imports"
         date Visit_Date__c
-        string Status__c "Scheduled / In Progress / Completed / Cancelled"
-        int Related_Car_Count__c "Roll-up COUNT of junction"
-        number Total_Labor_Hours__c "Roll-up SUM"
-        currency Total_Parts_Cost__c "Roll-up SUM"
+        string Status__c "Scheduled / In Progress / Completed"
+        int Number_of_Cars_in_Visit__c "Roll-up count of Car Visit records"
+        number Total_Labor_Hours__c "Roll-up sum"
+        currency Total_Parts_Cost__c "Roll-up sum"
     }
 
-    ServiceVisitVehicle__c {
+    Car_Visit__c {
         string Id PK
-        string Name "Auto Number SVV-0000"
-        string Service_Visit__c FK "Master-Detail to ServiceVisit__c"
-        string Vehicle__c FK "Master-Detail to Vehicle__c"
-        string Service_Type__c "Oil Change / Brake / Tire / Inspection / Repair / Other"
+        string Name "Car Visit name"
+        string Car__c FK "Master-detail to Car__c"
+        string Visit__c FK "Master-detail to Visit__c"
+        string External_Car_Visit_Key__c "External ID for repeatable imports"
+        string Service_Type__c
         number Labor_Hours__c
         currency Parts_Cost__c
     }
 ```
 
-## Relationship Summary
+## Relationship and business-rule summary
 
-| Parent | Child | Relationship Type | Purpose |
-|--------|-------|-------------------|---------|
-| Account | Vehicle__c | Master-Detail | Each vehicle belongs to one customer |
-| Account | ServiceVisit__c | Master-Detail | Each visit belongs to one customer |
-| Account | Contact | Standard relationship | Each Contact belongs to a customer; one can be selected for reminders |
-| Account | Contact | Lookup (`Primary_Service_Contact__c`) | The selected reminder recipient must belong to the same Account |
-| ServiceVisit__c | ServiceVisitVehicle__c | Master-Detail | A visit can include multiple vehicles |
-| Vehicle__c | ServiceVisitVehicle__c | Master-Detail | A vehicle can be on many visits |
+| Parent | Child | Relationship | Purpose |
+|---|---|---|---|
+| Account | Car | Master-detail | Each car belongs to one customer |
+| Account | Visit | Master-detail | Each visit belongs to one customer |
+| Visit | Car Visit | Master-detail | A visit can include several cars |
+| Car | Car Visit | Master-detail | A car can appear in multiple visits |
+| Account | Contact | Standard Account relationship | Stores customer contacts |
+| Account | Contact | `Primary_Service_Contact__c` lookup | Selects the reminder recipient; validation requires the Contact to belong to the Account |
 
-## Key Design Decisions
+The Visit validation rule prevents setting a Visit to Completed when it has no Car Visit records. The Car Visit validation rule prevents associating a car with a visit for a different Account.
 
-1. **Master-Detail from Visit to Account**: Enables a count of completed visits per customer.
-2. **Master-Detail from Vehicle to Account**: Enables a count of active and in-service cars per customer.
-3. **Junction Object (ServiceVisitVehicle__c)**: Supports the business rule that a company visit can involve more than one car.
-4. **Roll-Up Filters**: Visit count and last visit date only include `Completed` visits. Two internal vehicle roll-ups count `Active` and `In Service` separately; the customer counter adds them and excludes `Sold` and `Scrapped`.
-5. **Reminder recipient**: `Primary_Service_Contact__c` identifies one Contact on the Account. A validation rule prevents selecting a Contact from a different Account.
-6. **Import keys**: Account and visit import keys, plus VIN, support matching relationships without hard-coded Salesforce record IDs.
+## Counter and history semantics
+
+- `Number_of_Cars__c` counts all related Car records. Although Car now has a lifecycle status, existing records have not been classified; this total should not be presented as a verified count of currently owned cars until statuses are reviewed.
+- `Number_of_Visits__c` counts related visits.
+- `Last_Visit_Date__c` is the maximum `Visit_Date__c` among completed visits.
+- Visit-level labor and parts totals are roll-ups from Car Visit records.
+
+The unique Salesforce IDs already on customer and car records should be preserved. For repeatable imports, populate and use stable external keys rather than inserting exported records again or matching customers by name alone.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Car_Visit_Key__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Stable external identifier used to match car-visit junction records during imports.</description>
+    <externalId>true</externalId>
+    <label>External Car Visit Key</label>
+    <length>100</length>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

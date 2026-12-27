@@ -1,40 +1,60 @@
-# Implementation Reference
+# Implementation Guide
 
 ## Architecture
 
-Customer records are Accounts. Individual customers may use Salesforce Person Accounts when enabled in the target org; business customers use Business Accounts. `Vehicle__c` and `ServiceVisit__c` are related to the customer, and `ServiceVisitVehicle__c` links each service visit to every vehicle maintained during that visit. Contacts are standard Salesforce records.
+The existing Salesforce **Account**, **Car**, **Visit**, and **Car Visit** records are the system of record. Accounts represent both business and individual customers; Salesforce Person Accounts can be used for individuals when enabled. Contacts remain standard Salesforce records.
 
-The full entity relationship diagram and field definitions are in [ERD.md](ERD.md).
+Cars and Visits each belong to an Account. Car Visit is a junction between Car and Visit, so a company visit can cover multiple cars while each car retains its own service history. The newer Vehicle / Service Visit object model is not part of the operational app navigation; its existing org data and metadata are left untouched.
 
-## Business rules
+See [ERD.md](ERD.md) for fields, relationships, and counter semantics.
+
+## Business rules and automation
 
 | Requirement | Implementation |
 |---|---|
-| Count completed service visits per customer | Account roll-up summary filtered to Completed visits |
-| Count currently owned vehicles | Account formula combining Active and In Service vehicle roll-ups |
-| Show the most recent service date | Account roll-up maximum visit date, filtered to Completed visits |
-| Require a vehicle before completing a visit | `Must_Have_Car_To_Complete` validation rule |
-| Prevent cross-customer vehicle associations | Junction validation rule checks vehicle and visit customer |
-| Send a three-month follow-up | Scheduled Flow checks the latest completed visit and the primary service Contact's email |
-| Report visits per vehicle | Summary report grouped by Vehicle using the service-visit/vehicle report type |
-| Protect vehicles with completed service history | Bulk-safe before-delete Apex trigger with an accompanying test |
+| Show car and visit totals on an Account | Account roll-up summaries for related Car and Visit records |
+| Show the last completed visit date | Account roll-up summary using the maximum visit date, filtered to Completed |
+| Require at least one car before completing a visit | Visit validation rule checks the related Car Visit count |
+| Prevent cross-customer service records | Car Visit validation rule requires the Car and Visit to belong to the same Account |
+| Send a three-month follow-up reminder | Scheduled Flow checks the latest completed Visit and the Account's primary service Contact |
+| Report visits per car | Visits Per Car summary report based on Visit and Car Visit relationships |
+| Preserve cars with completed service history | Bulk-safe before-delete Apex trigger with an accompanying test |
 
-The reminder interval uses calendar months from `Visit_Date__c`. If another completed visit becomes the customer's latest visit before the scheduled path runs, the earlier reminder is skipped.
+The current `Number_of_Cars__c` counter includes every related Car. Car status was added, but existing records have not been classified; do not treat this count as verified current ownership until those statuses are reconciled. The reminder Flow uses the primary service Contact, so confirm the appropriate recipient behavior for Person Accounts before enabling reminders for those customers.
 
-## Access and org considerations
+## App access
 
-`ServiceCenter_Admin` is an elevated administrative permission set for this implementation. It should not be assigned broadly or treated as a production least-privilege model. Define access based on the client's roles before production use.
+Use the **Service Center Lightning** app in Lightning Experience. Its navigation includes Home, Accounts, Contacts, Cars, Visits, Dashboards, and Reports. Car Visit records are managed through the related lists on Car and Visit records rather than as a primary navigation tab.
 
-The app and tabs are included as metadata. Assign `ServiceCenter_App_Access` to users who need to see the app in the App Launcher; this permission set grants app visibility only. For example:
+Assign `ServiceCenter_App_Access` to users who need app visibility. Assign `ServiceCenter_Operations` to staff who need to work with Cars, Visits, and Car Visit records. Review object, field, and record access against the client's roles before production use. Layout assignment and app visibility should be verified with a non-administrator user.
 
-```bash
-sf org assign permset --name ServiceCenter_App_Access --target-org service-center-dev
-```
+## Data migration and imports
 
-Object and field access must be provided separately through the user's profile or other permission sets. Page layout assignment is org-specific and should be checked for the intended profiles. Reminder delivery also depends on the target org's email deliverability and sender configuration.
+The org already contains customer, contact, and car records. Do not insert cleaned exports as new records: this would create duplicates and break existing Salesforce record relationships.
 
-## Validation and data loading
+1. Export and securely retain a backup of the Accounts, Contacts, Cars, and their Salesforce IDs.
+2. Reconcile suspected duplicate customers using more than names alone; preserve the canonical Salesforce IDs and review child-record impacts before any merge.
+3. For later repeatable loads, populate stable external IDs and use upsert. Do not rely on names as relationship keys.
+4. Load any new Visits with the existing Account ID or an Account external ID.
+5. Load Car Visit records only after both the target Visit and Car have been matched.
 
-The metadata package was deployed successfully to a dedicated Developer Edition org with zero component failures, and the included Apex test passed. No customer records were imported. Verify the completion and ownership rules, scheduled reminder, report grouping, and profile access with test records before loading live data or using the solution in production.
+Use a staging copy to test the relationship mapping and import results before changing the operational org. Keep exports and real customer data outside source control.
 
-Synthetic import examples and the recommended relationship-loading sequence are provided in `DATA_IMPORT_TEMPLATES/Import_Guide.md`. Real customer data must remain outside the public repository; the `input-data/` directory is ignored by Git.
+## Reports and dashboards
+
+The Visits Per Car report is based on the legacy Car Visit relationship and can be used as a dashboard source. Customer and car inventory reports can use the existing records. The org has very limited Visit history, so visit-volume and service-trend charts are not representative until genuine visit data is available.
+
+For a portfolio demonstration, keep any synthetic service records clearly identifiable and separate from operational reporting. Do not mix fabricated activity into client KPIs. If sample records are needed, use a dedicated demonstration org or a clearly isolated dataset with report filters.
+
+## Deployment and verification
+
+Deploy the intended Salesforce DX metadata to a development org first. Assign the app and operations permission sets as appropriate, activate the reminder Flow after confirming its recipient and email-deliverability setup, and verify:
+
+- Cars and Visits are available in the Service Center Lightning app.
+- Account, Car, Visit, and Car Visit related lists and layouts behave as intended.
+- The completion and cross-customer validation rules block invalid records.
+- Account counters and last completed visit date reflect the intended records.
+- The Visits Per Car report returns the expected grouping.
+- Reminder email behavior is correct for both business and individual customers.
+
+Run the included Apex tests as part of deployment. Confirm all org-specific access, sender, and email-deliverability settings with the administrator before production use.

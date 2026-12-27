@@ -1,39 +1,35 @@
 # Automobile Service Center
 
-Salesforce DX implementation for tracking customers, vehicles, service visits, and the vehicles maintained during each visit. The model supports business and individual customers, including Person Accounts where enabled in the target org.
+Salesforce DX implementation for an automobile service center. The solution uses the existing **Car**, **Visit**, and **Car Visit** custom objects as its operational data model, preserving the records already in the org.
 
-## Solution scope
+## Solution overview
 
-- **Customer and vehicle tracking:** Account roll-ups count completed visits and vehicles in Active or In Service status. A separate roll-up records the date of the latest completed visit.
-- **Multi-vehicle service visits:** `ServiceVisitVehicle__c` links each visit to the vehicles serviced during it.
-- **Data quality:** A visit cannot be completed without a linked vehicle, and a vehicle on a visit must belong to the same customer.
-- **Customer follow-up:** A scheduled Flow sends an email three calendar months after a completed visit to the Account's primary service Contact, provided that visit is still the latest completed visit and the Contact has an email address.
-- **Service history reporting:** The Visits Per Car report counts service-visit/vehicle junction records by vehicle.
-- **Vehicle history protection:** An Apex trigger prevents deletion of a vehicle with completed service history.
-- **App visibility:** A dedicated permission set grants access to the Service Center app without granting additional object permissions.
+- **Customers:** Standard Salesforce Accounts support business and individual customers. Existing Account and Contact records are retained.
+- **Cars:** Each Car belongs to one Account and stores vehicle details, VIN, and a lifecycle status.
+- **Visits:** Each Visit belongs to an Account and tracks its date and status.
+- **Cars serviced during a visit:** Car Visit is a junction between Car and Visit, allowing one business visit to cover multiple cars.
+- **Customer counters:** Account roll-ups show car and visit totals; Last Visit Date is filtered to completed visits. The current car total includes all related cars until their statuses have been reviewed.
+- **Data quality:** A Visit cannot be completed without a related Car Visit, and a Car Visit cannot link a car and visit belonging to different Accounts.
+- **Follow-up:** A scheduled Flow sends a three-month reminder based on the Account's most recent completed visit and its primary service Contact.
+- **Reporting and protection:** The Visits Per Car report summarizes Car Visit records. An Apex trigger prevents deletion of cars with completed service history.
+- **Lightning app:** The Service Center Lightning app provides navigation to Accounts, Contacts, Cars, Visits, Dashboards, and Reports. Car Visit records are managed from their parent records.
 
-## Data model
+See the [ERD](docs/ERD.md) for the data model and the [implementation guide](docs/IMPLEMENTATION_GUIDE.md) for deployment, data, and operational guidance.
 
-```mermaid
-erDiagram
-    Account ||--o{ Vehicle__c : owns
-    Account ||--o{ ServiceVisit__c : has
-    Account ||--o{ Contact : has
-    Account }o--o| Contact : "primary service contact"
-    Vehicle__c ||--o{ ServiceVisitVehicle__c : "serviced in"
-    ServiceVisit__c ||--o{ ServiceVisitVehicle__c : includes
-```
+## Repository contents
 
-See [the ERD](docs/ERD.md) for field definitions and relationship details, and [the implementation guide](docs/IMPLEMENTATION_GUIDE.md) for design and operational notes.
-
-## Repository
-
-- `force-app/main/default/` — Salesforce objects, fields, automation, Apex, layouts, app, report, and permissions.
+- `force-app/main/default/` — Salesforce objects, automation, Apex, layouts, app, report, and permissions.
 - `manifest/package.xml` — metadata deployment manifest.
-- `docs/` — data model, implementation reference, case study, and synthetic import templates.
+- `docs/` — data model and implementation documentation.
 
-Real customer data is not included. Keep any working import files under `docs/DATA_IMPORT_TEMPLATES/input-data/`, which is excluded by `.gitignore`.
+No customer data is committed to this repository. Keep any real import/export files outside source control.
 
-## Validation status
+## Data and deployment notes
 
-The metadata package was deployed successfully to a dedicated Developer Edition org with zero component failures; the included Apex test passed. No customer records were imported. Org-specific access assignments, email delivery, and end-to-end behavior should be verified before production use.
+The org already contains Accounts, Contacts, and Cars. Do not re-import these records as inserts. Back up and reconcile the existing records first; use stable external IDs for any subsequent upserts. Visit and Car Visit data should only be added after confirming the intended source data and matching records.
+
+The legacy-model metadata deployment completed successfully to a Developer Edition org, and both specified Apex tests passed. Verify page-layout assignment, reminder email behavior, and reports in the target org before using the solution with a client team.
+
+## Dashboard guidance
+
+Customer and car inventory views can use the existing records. The org currently has very limited visit history, so service-volume and per-car trends will not be representative until genuine visit data is available. Keep synthetic demonstration records clearly identified and out of operational KPIs.
