@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>68.0</apiVersion>
-    <description>Sends a reminder three calendar months after a completed Visit. Before sending, the flow confirms this visit is still the Account's latest completed visit and that the primary service Contact has an email address.</description>
+    <description>Sends a reminder three calendar months after a completed Visit. Before sending, the flow confirms this visit is still the Account's latest completed visit and that the reminder Contact has an email address. Business Accounts use their primary service Contact; Person Accounts use their native Person Contact.</description>
     <interviewLabel>Visit 3-Month Reminder {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Visit 3-Month Reminder</label>
     <processType>AutoLaunchedFlow</processType>
@@ -14,6 +14,11 @@
         <name>Reminder_Body</name>
         <dataType>String</dataType>
         <expression>"Dear " &amp; {!Get_Service_Customer.Name} &amp; ",&lt;br/&gt;&lt;br/&gt;It has been three calendar months since your last completed visit on " &amp; TEXT({!$Record.Visit_Date__c}) &amp; ". If any of your cars are due for maintenance, please contact us to schedule an appointment.&lt;br/&gt;&lt;br/&gt;We look forward to seeing you again.&lt;br/&gt;The Service Center Team"</expression>
+    </formulas>
+    <formulas>
+        <name>Reminder_Contact_Id</name>
+        <dataType>String</dataType>
+        <expression>IF({!Get_Service_Customer.IsPersonAccount}, {!Get_Service_Customer.PersonContactId}, {!Get_Service_Customer.Primary_Service_Contact__c})</expression>
     </formulas>
     <formulas>
         <name>Is_Still_Last_Visit</name>
@@ -86,7 +91,7 @@
     </recordLookups>
     <recordLookups>
         <name>Get_Primary_Service_Contact</name>
-        <label>Get Primary Service Contact</label>
+        <label>Get Reminder Contact</label>
         <locationX>176</locationX>
         <locationY>575</locationY>
         <connector>
@@ -97,7 +102,7 @@
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Get_Service_Customer.Primary_Service_Contact__c</elementReference>
+                <elementReference>Reminder_Contact_Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>

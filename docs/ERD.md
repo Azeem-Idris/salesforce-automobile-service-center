@@ -20,6 +20,8 @@ erDiagram
         string Name
         string Customer_Import_Key__c "Unique external ID, when populated"
         string Primary_Service_Contact__c FK "Lookup to Contact"
+        string PersonContactId FK "Native Person Account contact, when enabled"
+        string PersonEmail "Native Person Account email, when enabled"
         int Number_of_Cars__c "Roll-up count of related cars"
         int Number_of_Visits__c "Roll-up count of related visits"
         date Last_Visit_Date__c "Latest completed visit date"
@@ -76,7 +78,8 @@ erDiagram
 | Visit | Car Visit | Master-detail | A visit can include several cars |
 | Car | Car Visit | Master-detail | A car can appear in multiple visits |
 | Account | Contact | Standard Account relationship | Stores customer contacts |
-| Account | Contact | `Primary_Service_Contact__c` lookup | Selects the reminder recipient; validation requires the Contact to belong to the Account |
+| Account | Contact | `Primary_Service_Contact__c` lookup | Selects the business Account reminder recipient; validation requires the Contact to belong to the Account |
+| Person Account | Person Contact | Native Salesforce relationship | Supplies the reminder Contact for an individual customer |
 
 The Visit validation rule prevents setting a Visit to Completed when it has no Car Visit records. The Car Visit validation rule prevents associating a car with a visit for a different Account.
 

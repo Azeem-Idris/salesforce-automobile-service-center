@@ -10,7 +10,7 @@ Salesforce DX implementation for an automobile service center. The solution uses
 - **Cars serviced during a visit:** Car Visit is a junction between Car and Visit, allowing one business visit to cover multiple cars.
 - **Customer counters:** Account roll-ups show car and visit totals; Last Visit Date is filtered to completed visits. The current car total includes all related cars until their statuses have been reviewed.
 - **Data quality:** A Visit cannot be completed without a related Car Visit, and a Car Visit cannot link a car and visit belonging to different Accounts.
-- **Follow-up:** A scheduled Flow sends a three-month reminder based on the Account's most recent completed visit and its primary service Contact.
+- **Follow-up:** A scheduled Flow sends a three-month reminder based on the Account's most recent completed visit. Business Accounts use their primary service Contact; Person Accounts use their native Person Contact.
 - **Reporting and protection:** The Visits Per Car report summarizes Car Visit records. An Apex trigger prevents deletion of cars with completed service history.
 - **Lightning app:** The Service Center Lightning app provides navigation to Accounts, Contacts, Cars, Visits, Dashboards, and Reports. Car Visit records are managed from their parent records.
 

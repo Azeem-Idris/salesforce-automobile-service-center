@@ -16,11 +16,11 @@ See [ERD.md](ERD.md) for fields, relationships, and counter semantics.
 | Show the last completed visit date | Account roll-up summary using the maximum visit date, filtered to Completed |
 | Require at least one car before completing a visit | Visit validation rule checks the related Car Visit count |
 | Prevent cross-customer service records | Car Visit validation rule requires the Car and Visit to belong to the same Account |
-| Send a three-month follow-up reminder | Scheduled Flow checks the latest completed Visit and the Account's primary service Contact |
+| Send a three-month follow-up reminder | Scheduled Flow checks the latest completed Visit; business Accounts use the primary service Contact, while Person Accounts use their native Person Contact |
 | Report visits per car | Visits Per Car summary report based on Visit and Car Visit relationships |
 | Preserve cars with completed service history | Bulk-safe before-delete Apex trigger with an accompanying test |
 
-The current `Number_of_Cars__c` counter includes every related Car. Car status was added, but existing records have not been classified; do not treat this count as verified current ownership until those statuses are reconciled. The reminder Flow uses the primary service Contact, so confirm the appropriate recipient behavior for Person Accounts before enabling reminders for those customers.
+The current `Number_of_Cars__c` counter includes every related Car. Car status was added, but existing records have not been classified; do not treat this count as verified current ownership until those statuses are reconciled. The reminder Flow selects the primary service Contact for business Accounts and the native Person Contact for Person Accounts. The current imported Person Accounts have no email values, so add verified email addresses before expecting reminders to be sent.
 
 ## App access
 
