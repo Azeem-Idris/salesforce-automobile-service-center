@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Portfolio_Demo_Data__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>Portfolio Demo Data</label>
+    <description>Identifies synthetic portfolio visits and excludes them from customer reminders and operational reports.</description>
+    <type>Checkbox</type>
+</CustomField>

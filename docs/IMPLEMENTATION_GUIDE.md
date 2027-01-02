@@ -42,9 +42,11 @@ Use a staging copy to test the relationship mapping and import results before ch
 
 ## Reports and dashboards
 
-The Visits Per Car report is based on the legacy Car Visit relationship and can be used as a dashboard source. Customer and car inventory reports can use the existing records. The org has very limited Visit history, so visit-volume and service-trend charts are not representative until genuine visit data is available.
+The **Visits Per Car** summary report is based on the legacy Car Visit relationship and excludes records marked as portfolio demo data. Its date range covers the full supported service history rather than defaulting to the current quarter.
 
-For a portfolio demonstration, keep any synthetic service records clearly identifiable and separate from operational reporting. Do not mix fabricated activity into client KPIs. If sample records are needed, use a dedicated demonstration org or a clearly isolated dataset with report filters.
+The Service Center Lightning Home page embeds the **Service Center Portfolio Demo** dashboard, with charts for demo visits by status, demo cars by status, visits per demo car, and service type mix. These charts use dedicated reports filtered to `Portfolio Demo Data = true`. The isolated demonstration dataset contains one named demo Account, 8 Cars, 18 Visits, and 42 Car Visit records. The scheduled reminder Flow also excludes tagged demo records.
+
+Use the demo dashboard only for portfolio walkthroughs. Its synthetic activity is not a client KPI and must remain excluded from operational reports. For live operations, use the customer dataset and operational Visits Per Car report; do not copy synthetic records into a client org.
 
 ## Deployment and verification
 

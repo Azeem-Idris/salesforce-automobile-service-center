@@ -16,6 +16,10 @@
                 <field>Primary_Service_Contact__c</field>
                 <behavior>Edit</behavior>
             </layoutItems>
+            <layoutItems>
+                <field>Portfolio_Demo_Data__c</field>
+                <behavior>Readonly</behavior>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>

@@ -32,4 +32,6 @@ The legacy-model metadata deployment completed successfully to a Developer Editi
 
 ## Dashboard guidance
 
-Customer and car inventory views can use the existing records. The org currently has very limited visit history, so service-volume and per-car trends will not be representative until genuine visit data is available. Keep synthetic demonstration records clearly identified and out of operational KPIs.
+The Service Center Lightning Home page displays the **Service Center Portfolio Demo** dashboard. Its four charts use only explicitly tagged demonstration records: visits by status, cars by status, service visits per demo car, and service type mix. The demo dataset contains one clearly named demo Account, 8 Cars, 18 Visits, and 42 Car Visit records.
+
+The operational **Visits Per Car** report excludes tagged demo Car Visit records. The demo charts are for portfolio walkthroughs, not client operations or real performance reporting; keep the two datasets separate when presenting or extending the project.

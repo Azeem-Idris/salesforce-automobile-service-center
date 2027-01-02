@@ -41,12 +41,31 @@
         <name>ReportFolder</name>
     </types>
     <types>
+        <members>Service_Center_Dashboards</members>
+        <name>DashboardFolder</name>
+    </types>
+    <types>
         <members>Service_Center_Reports/Visits_Per_Car</members>
+        <members>Service_Center_Reports/Demo_Visits_by_Status</members>
+        <members>Service_Center_Reports/Demo_Cars_by_Status</members>
+        <members>Service_Center_Reports/Demo_Visits_Per_Car</members>
+        <members>Service_Center_Reports/Demo_Service_Mix</members>
         <name>Report</name>
     </types>
     <types>
         <members>Service_Visits_with_Vehicles</members>
+        <members>Visits_with_Cars</members>
+        <members>Service_Visits_for_Portfolio</members>
+        <members>Cars_for_Portfolio</members>
         <name>ReportType</name>
+    </types>
+    <types>
+        <members>Service_Center_Dashboards/Service_Center_Demo_Dashboard</members>
+        <name>Dashboard</name>
+    </types>
+    <types>
+        <members>Service_Center_Home</members>
+        <name>FlexiPage</name>
     </types>
     <version>68.0</version>
 </Package>

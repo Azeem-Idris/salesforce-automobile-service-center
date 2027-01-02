@@ -36,6 +36,16 @@
             <field>Visit__c.Visit_Date__c</field>
             <table>Car_Visit__c</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Service_Type__c</field>
+            <table>Car_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Portfolio_Demo_Data__c</field>
+            <table>Car_Visit__c</table>
+        </columns>
         <masterLabel>Car and Visit Details</masterLabel>
     </sections>
 </ReportType>

@@ -83,6 +83,16 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Account.Portfolio_Demo_Data__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Car__c.Portfolio_Demo_Data__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Visit__c.Visit_Date__c</field>
         <readable>true</readable>
@@ -90,6 +100,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Visit__c.Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Visit__c.Portfolio_Demo_Data__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -120,6 +135,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Car_Visit__c.Parts_Cost__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Car_Visit__c.Portfolio_Demo_Data__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <tabSettings>

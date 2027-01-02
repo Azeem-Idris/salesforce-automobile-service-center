@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Visit__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>One row per service visit with account and portfolio-demo details.</description>
+    <label>Service Visits for Portfolio</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Visit_Date__c</field>
+            <table>Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Status__c</field>
+            <table>Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Portfolio_Demo_Data__c</field>
+            <table>Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Number_of_Cars_in_Visit__c</field>
+            <table>Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Account__c.Name</field>
+            <table>Visit__c</table>
+        </columns>
+        <masterLabel>Service Visit Details</masterLabel>
+    </sections>
+</ReportType>

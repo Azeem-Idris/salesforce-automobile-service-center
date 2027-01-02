@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Car__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>One row per car with account and portfolio-demo details.</description>
+    <label>Cars for Portfolio</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Car__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Car_Make__c</field>
+            <table>Car__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Car_Model__c</field>
+            <table>Car__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Status__c</field>
+            <table>Car__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Portfolio_Demo_Data__c</field>
+            <table>Car__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Account__c.Name</field>
+            <table>Car__c</table>
+        </columns>
+        <masterLabel>Car Inventory Details</masterLabel>
+    </sections>
+</ReportType>

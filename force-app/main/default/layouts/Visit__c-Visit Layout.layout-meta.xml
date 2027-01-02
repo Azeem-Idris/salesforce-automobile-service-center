@@ -24,6 +24,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+                <field>Portfolio_Demo_Data__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
                 <field>Number_of_Cars_in_Visit__c</field>
             </layoutItems>
             <layoutItems>

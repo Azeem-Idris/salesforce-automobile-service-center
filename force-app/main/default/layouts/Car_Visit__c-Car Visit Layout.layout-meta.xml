@@ -30,6 +30,10 @@
                 <behavior>Edit</behavior>
                 <field>Parts_Cost__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Portfolio_Demo_Data__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns/>
         <style>TwoColumnsTopToBottom</style>
